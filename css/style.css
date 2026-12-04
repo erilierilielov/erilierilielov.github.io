@@ -550,7 +550,7 @@ body.departure-travel .transport-factor { opacity: 1; }
 body.transport-out .transport-factor, body.transport-out .departure-travel-window { opacity: 0; }
 
 /* Scene 11: other factors and click-triggered conclusion. */
-.other-factor { position: absolute; left: 73.5%; right: 2%; top: 50%; transform: translateY(calc(-.35 * 2 * 1.3 * 2.7vw)); font-family: "S-Core Dream", "S-CoreDream", "Noto Sans", "Noto Sans KR", sans-serif; font-size: 2.7vw; font-weight: 700; line-height: 1.3; text-align: left; color: #000; word-break: keep-all; overflow-wrap: anywhere; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.other-factor { position: absolute; left: 38%; width: 24.5%; top: 25%; transform: translateY(calc(-.35 * 2 * 1.3 * 2.7vw)); font-family: "S-Core Dream", "S-CoreDream", "Noto Sans", "Noto Sans KR", sans-serif; font-size: 2.97vw; font-weight: 700; line-height: 1.3; text-align: left; color: #000; word-break: keep-all; overflow-wrap: anywhere; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .other-factor p { margin: 0; }
 .other-factor .factor-conclusion { margin-top: 2.7vw; opacity: 0; }
 body.other-factor-active .other-factor { opacity: 1; }
