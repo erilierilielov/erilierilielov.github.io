@@ -1,0 +1,641 @@
+/* =====================================
+   1. 기본 설정
+===================================== */
+
+/* 브라우저 기본 여백 제거 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 화면 전체 사용 */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+/* =====================================
+   2. 첫 화면 영역
+===================================== */
+
+/* 이미지를 화면 전체에 표시하는 부모 */
+.start-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   3. 시작 이미지
+===================================== */
+
+/* start1 이미지를 화면에 꽉 차게 표시 */
+.start-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =====================================
+   4. 클릭 후 나타나는 문구
+===================================== */
+
+/* 처음에는 문구를 투명하게 숨김 */
+.click-message {
+    position: absolute;
+
+    /* 그림 속 스케치 인물 오른쪽 위쪽에 배치 */
+    top: 32%;
+    right: 12.0923vw;
+
+    font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #000000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    /* 투명도가 0.3초 동안 자연스럽게 변함 */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* 화면을 클릭하면 문구 표시 */
+.click-message.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =====================================
+   5. 작은 화면 대응
+===================================== */
+
+@media (max-width: 768px) {
+    .click-message {
+        top: 25%;
+        right: 5%;
+        font-size: 20px;
+    }
+}
+
+
+/* =====================================
+   6. 클릭 후 시간 순서 연출
+   (클릭 시점 = 0초)
+   0초   : 첫 번째 문구 등장
+   3초   : 두 번째 문구 등장
+   6초   : start1 배경을 27%로 페이드
+   7.3초 : 세 번째 문구 등장
+   9.9초 : 네 번째 문구 등장
+   12.2초: 문구와 start1 페이드 아웃
+   13초  : start2 페이드 인
+===================================== */
+
+/* 첫 번째 문구: 3초 뒤 0.3초 동안 사라짐 */
+.click-message.is-visible {
+    animation: messageOut 0.3s ease 3s forwards;
+}
+
+/* 두 번째 문구: 같은 위치/폰트/크기, 3초 뒤 나타나서 3초간 유지 */
+.start-screen:has(.click-message.is-visible) .click-message--second {
+    animation: messageInOut 3.3s ease 3s forwards;
+}
+
+/* 세 번째 문구: 화면 중앙, 4배 크기, 흰색 2px 외곽선 */
+.click-message--center {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+
+    font-size: 80px;
+    text-align: center;
+    white-space: normal;
+    max-width: 90vw;
+
+    /* 글자 바깥쪽으로 보이는 흰색 외곽선 2px (두께 4px 중 안쪽 절반은 글자에 가려짐) */
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke fill;
+}
+
+/* 중앙 문구: 0.3초 등장, 2초 유지, 0.3초 퇴장 */
+.start-screen:has(.click-message.is-visible) .click-message--center {
+    animation: thoughtInOut 2.6s linear 7.3s forwards;
+}
+
+.start-screen:has(.click-message.is-visible) .click-message--fourth {
+    animation-delay: 9.9s;
+}
+
+/* 배경만 27%로 낮추고 두 중앙 문구 동안 유지 */
+.start-screen:has(.click-message.is-visible) .start-image {
+    animation: dimBackground 0.3s ease 6s forwards,
+               dimmedBackgroundOut 0.3s ease 12.2s forwards;
+}
+
+/* start2 배경: 화면 전체를 채우고(위아래 일부 잘림), 13초에 0.3초 동안 나타남 */
+.start-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../images/start2.png") center / cover no-repeat;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.start-screen:has(.click-message.is-visible)::after {
+    animation: fadeIn 0.3s ease 13s forwards,
+               classroomZoomOut 0.3s ease-in-out 13.8s forwards;
+}
+
+/* 애니메이션 정의 */
+@keyframes messageOut {
+    from { opacity: 1; visibility: visible; }
+    to   { opacity: 0; visibility: hidden; }
+}
+
+/* 0.3초 페이드 인 → 3초 유지 → 0.3초 페이드 아웃 */
+@keyframes messageInOut {
+    0%        { opacity: 0; visibility: visible; }
+    9.0909%   { opacity: 1; visibility: visible; }
+    90.9091%  { opacity: 1; visibility: visible; }
+    100%      { opacity: 0; visibility: hidden; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes thoughtInOut {
+    0% { opacity: 0; visibility: visible; }
+    11.53846%, 88.46154% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes dimBackground {
+    from { opacity: 1; }
+    to { opacity: 0.27; }
+}
+
+@keyframes dimmedBackgroundOut {
+    from { opacity: 0.27; }
+    to { opacity: 0; }
+}
+
+/* Scene 2: zoom from classroom to the top of the road illustration. */
+@keyframes classroomZoomOut {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(0.5); opacity: 0; }
+}
+ .road-screen {
+    display: none;
+    width: 100%;
+    background: white;
+}
+.road-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    transform-origin: center top;
+}
+body.road-transition .start-screen { display: none; }
+body.road-transition .road-screen { display: block; }
+body.road-transition .road-image {
+    animation: roadZoomOut 0.3s ease-in-out forwards;
+}
+@keyframes roadZoomOut {
+    from { transform: scale(2); opacity: 0; }
+    35% { opacity: 1; }
+    to { transform: scale(1); opacity: 1; }
+}
+body.road-ready .start-screen { display: none; }
+body.road-ready .road-screen { display: block; }
+html.road-ready, body.road-ready {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+}
+html.road-ready { overflow-x: hidden; }
+
+/* Keep the final map exactly fitted to the visible viewport width. */
+.road-screen {
+    width: 100%;
+    overflow: hidden;
+}
+.road-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+html.road-ready {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+body.road-ready {
+    overflow: visible;
+}
+body.road-ready .road-image {
+    transform: none;
+    opacity: 1;
+}
+
+/* Scene 3: map introduction, before scrolling is unlocked. */
+.road-screen { position: relative; }
+body.road-intro .start-screen { display: none; }
+body.road-intro .road-screen { display: block; }
+.road-intro-overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100dvh;
+    pointer-events: none;
+}
+.road-title, .bedroom-title { width: 90%; }
+.road-school {
+    /* Centre of the reference building: x=458, y=306.5 on 886x2048 map. */
+    left: 51.69%;
+    top: 34.59vw;
+    font-size: 64px;
+    white-space: nowrap;
+}
+body.road-intro .road-image {
+    animation: dimBackground .3s ease 1s forwards,
+               roadRestore .3s ease 3.9s forwards;
+}
+body.road-intro .road-intro-overlay .road-title {
+    animation: thoughtInOut 2.6s linear 1.3s forwards;
+}
+body.road-intro .road-school {
+    animation: schoolInOut 4.6s linear 5.2s forwards;
+}
+body.road-intro .road-school span {
+    display: inline-block;
+    animation: schoolBob .6s ease-in-out 5.5s infinite;
+}
+@keyframes roadRestore { from { opacity: .27; } to { opacity: 1; } }
+@keyframes schoolBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+.road-screen::before, .road-screen::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(30% + 10px);
+    background: #fff;
+    z-index: 2;
+    pointer-events: none;
+}
+.road-screen::before { left: 0; transform: translateX(-100%); background: linear-gradient(to right, #fff 0, #fff calc(100% - 10px), rgba(255,255,255,0) 100%); }
+.road-screen::after { right: 0; transform: translateX(100%); background: linear-gradient(to left, #fff 0, #fff calc(100% - 10px), rgba(255,255,255,0) 100%); }
+body.road-intro .road-screen::before {
+    animation: roadSideCover .7s ease-in-out 10.8s forwards;
+}
+body.road-intro .road-screen::after {
+    animation: roadSideCover .7s ease-in-out 10.8s forwards;
+}
+@keyframes roadSideCover { to { transform: translateX(0); } }
+body.road-ready .road-screen::before,
+body.road-ready .road-screen::after { transform: translateX(0); }
+body.road-ready .road-intro-overlay { display: none; }
+
+@keyframes schoolInOut {
+    0% { opacity: 0; visibility: visible; }
+    6.521739%, 93.478261% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+/* Scene 4: scroll-linked distance labels and final summary. */
+.road-statistics { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.road-stat {
+    position: absolute; left: 70%; width: 30%; text-align: center;
+    transform: translateY(-50%); font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+    font-size: clamp(14px, 2.5vw, 48px); font-weight: 400;
+    opacity: 0; transition: opacity .3s ease; white-space: nowrap;
+}
+.road-stat.stat-visible { opacity: 1; }
+body.road-summary-stage .road-stat { opacity: 0; }
+body.road-ready .road-image { transition: opacity .3s ease; }
+body.road-summary-stage .road-image { opacity: .27; }
+.road-summary {
+    position: fixed; inset: 0; z-index: 4; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: .35em; font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+    font-size: clamp(28px, 6vw, 100px); line-height: 1.15;
+    -webkit-text-stroke: 4px white; paint-order: stroke fill;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+body.road-summary-visible .road-summary { opacity: 1; visibility: visible; }
+html.road-end-lock { overflow-y: hidden; }
+
+
+/* Scene 5: instant questions and a rapid zoom into the bedroom. */
+.scene-five-questions { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.scene-five-question {
+    position: absolute; opacity: 0; font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+    font-size: clamp(18px, 2.7vw, 52px); font-weight: 400;
+    -webkit-text-stroke: 2px white; paint-order: stroke fill;
+}
+.question-one { top: 18%; left: 9%; }
+.question-two { bottom: 20%; right: 9%; }
+body.question-one-visible .question-one, body.question-two-visible .question-two { opacity: 1; }
+body.questions-out .scene-five-question { opacity: 0; transition: opacity .3s ease; }
+.bedroom-scene { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
+.bedroom-image { display: block; width: 34vw; height: auto; opacity: 0; transform: scale(.15); }
+body.bedroom-transition .road-image { animation: mapIntoBedroom .4s linear forwards; }
+body.bedroom-transition .bedroom-scene { visibility: visible; }
+body.bedroom-transition .bedroom-image { animation: bedroomZoomIn .22s ease-out .18s both; }
+body.bedroom-complete .bedroom-scene { background: white; }
+body.bedroom-complete .bedroom-image { opacity: 1; transform: none; }
+@keyframes mapIntoBedroom {
+    0% { opacity: .27; transform: scale(1); }
+    45% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--target-pan-x, 0px), var(--target-pan-y, 0px)) scale(5); }
+}
+@keyframes bedroomZoomIn {
+    from { opacity: 0; transform: scale(.15); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Scene 6: bedroom heading, after the zoom has completed. */
+body.bedroom-complete .bedroom-image {
+    animation: dimBackground .3s ease 2s forwards,
+               roadRestore .3s ease 5.6s forwards;
+}
+body.bedroom-complete .bedroom-scene .bedroom-title {
+    animation: bedroomTitleInOut 3.6s linear 2.3s forwards;
+}
+@keyframes bedroomTitleInOut {
+    0% { opacity: 0; visibility: visible; }
+    8.333333%, 91.666667% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+/* Scene 7: sleep and time management. */
+.sleep-factor {
+    position: absolute; left: 73.5%; top: 50%; transform: translateY(-35%);
+    font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+    font-size: 2.7vw; font-weight: 700; line-height: 1.3;
+    text-align: left; white-space: nowrap; color: #000;
+}
+.sleep-marker-layer {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 34vw; aspect-ratio: 410 / 541;
+}
+.sleep-factor, .sleep-marker-layer { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+body.sleep-factor-active .sleep-factor, body.sleep-factor-active .sleep-marker-layer { opacity: 1; }
+body.sleep-factor-active .bedroom-scene { pointer-events: auto; cursor: pointer; }
+.sleep-marker {
+    position: absolute; width: 16%; aspect-ratio: 1; border-radius: 50%;
+    background: #000; transform: translate(-50%, -50%); opacity: 0;
+}
+body.sleep-factor-active .sleep-marker { animation: sleepMarkerCycle 9s linear infinite; }
+@keyframes sleepMarkerCycle {
+    0% { left: 38%; top: 20%; opacity: 0; }
+    3.333% { opacity: 1; }
+    30% { opacity: 1; }
+    33.333% { left: 38%; top: 20%; opacity: 0; }
+    33.334% { left: 80%; top: 37%; opacity: 0; }
+    36.667% { opacity: 1; }
+    63.333% { opacity: 1; }
+    66.666% { left: 80%; top: 37%; opacity: 0; }
+    66.667% { left: 64%; top: 17.5%; opacity: 0; }
+    70% { opacity: 1; }
+    96.667% { opacity: 1; }
+    100% { left: 64%; top: 17.5%; opacity: 0; }
+}
+body.sleep-factor-exiting .sleep-marker { animation-play-state: paused; }
+body.sleep-factor-exiting .sleep-factor, body.sleep-factor-exiting .sleep-marker-layer { opacity: 0; }
+body.sleep-factor-exiting .bedroom-scene { cursor: default; }
+
+/* Scene 8: family responsibilities. */
+.family-bedroom-markers, .family-boxes {
+    position: absolute; left: 50%; top: 50%; width: 34vw;
+    aspect-ratio: 410 / 541; transform: translate(-50%, -50%);
+    pointer-events: none; opacity: 0;
+}
+.family-bedroom-markers { transition: opacity .3s ease; }
+.family-circle, .family-square, .boxes-circle {
+    position: absolute; width: 15.12%; aspect-ratio: 1; background: #000;
+    transform: translate(-50%, -50%);
+}
+.family-circle, .boxes-circle { border-radius: 50%; }
+.family-circle { left: 37.07%; top: 61.37%; }
+.family-square { left: 18.78%; top: 72.83%; }
+.family-boxes { transform: translate(-50%, 50%); }
+.family-boxes img { display: block; width: 100%; height: auto; }
+.boxes-circle { opacity: 0; }
+body.family-active .family-factor, body.family-active .family-bedroom-markers { opacity: 1; }
+body.family-markers-out .family-bedroom-markers { opacity: 0; }
+body.family-slide .bedroom-image { animation: familyBedroomUp 1.3s ease-in-out forwards; }
+body.family-slide .family-boxes { animation: familyBoxesUp 1.3s ease-in-out forwards; }
+@keyframes familyBedroomUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100%); opacity: .27; }
+}
+@keyframes familyBoxesUp {
+    from { transform: translate(-50%, 50%); opacity: 0; }
+    to { transform: translate(-50%, -50%); opacity: 1; }
+}
+body.family-boxes-ready .boxes-circle { animation: familyCircleCycle 9s linear infinite; }
+@keyframes familyCircleCycle {
+    0% { left: 66.34%; top: 39.83%; opacity: 0; }
+    3.333%, 30% { opacity: 1; }
+    33.333% { left: 66.34%; top: 39.83%; opacity: 0; }
+    33.334% { left: 26.83%; top: 68.21%; opacity: 0; }
+    36.667%, 63.333% { opacity: 1; }
+    66.666% { left: 26.83%; top: 68.21%; opacity: 0; }
+    66.667% { left: 62.68%; top: 62.48%; opacity: 0; }
+    70%, 96.667% { opacity: 1; }
+    100% { left: 62.68%; top: 62.48%; opacity: 0; }
+}
+body.family-boxes-ready .bedroom-scene { pointer-events: auto; cursor: pointer; }
+body.family-exiting .family-factor { opacity: 0; }
+body.family-exiting .boxes-circle { animation-play-state: paused; }
+/* Fade the marker independently of its looping keyframes. */
+.family-boxes .boxes-circle { transition: visibility .3s; }
+body.family-exiting .bedroom-scene { cursor: default; }
+
+.boxes-marker-layer { position: absolute; inset: 0; transition: opacity .3s ease; }
+body.family-exiting .boxes-marker-layer { opacity: 0; }
+
+body.sleep-factor-active .family-factor { opacity: 0; }
+
+
+/* Scene 9: leaving home, running, and waiting for transport. */
+.departure-panel {
+    position: absolute; left: 50%; top: 50%; width: 34vw;
+    aspect-ratio: 410 / 541; transform: translate(-50%, 50%);
+    opacity: 0; pointer-events: none; overflow: hidden;
+}
+.departure-leaving { display: block; width: 100%; height: auto; transition: opacity .3s ease; }
+body.departure-slide .family-boxes { animation: departureBoxesUp 1.3s ease-in-out forwards; }
+body.departure-slide .bedroom-image { animation: departureBedroomUp 1.3s ease-in-out forwards; }
+body.departure-slide .departure-panel { animation: familyBoxesUp 1.3s ease-in-out forwards; }
+@keyframes departureBoxesUp {
+    from { transform: translate(-50%, -50%); opacity: 1; }
+    to { transform: translate(-50%, -150%); opacity: .27; }
+}
+@keyframes departureBedroomUp {
+    from { transform: translateY(-100%); opacity: .27; }
+    to { transform: translateY(-200%); opacity: .27; }
+}
+.departure-travel-window { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .3s ease; }
+.departure-travel-strip { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 502 / 830; }
+.departure-travel-strip img { position: absolute; inset: 0; width: 100%; height: auto; display: block; }
+.departure-waiting { visibility: hidden; }
+body.departure-travel .departure-leaving { opacity: 0; }
+body.departure-travel .departure-travel-window { opacity: 1; }
+body.departure-pan .departure-travel-strip { animation: departurePan 1.2s linear forwards; }
+body.departure-pan .departure-waiting { animation: departureSwap 1.2s steps(1, end) forwards; }
+body.departure-pan .departure-running { animation: departureRunningSwap 1.2s steps(1, end) forwards; }
+@keyframes departurePan {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(34vw * (541 / 410 - 830 / 502))); }
+}
+@keyframes departureSwap { 0% { visibility: hidden; } 50%, 100% { visibility: visible; } }
+@keyframes departureRunningSwap { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+
+/* Remove the previous panel immediately when the running illustration appears. */
+body.departure-travel .family-boxes { visibility: hidden; }
+
+/* Scene 10: transport factor, synchronized with the departure sequence. */
+.departure-bus { visibility: hidden; }
+body.departure-bus-active .departure-bus { visibility: visible; }
+body.departure-bus-active .departure-waiting { animation: none; visibility: hidden; }
+body.sleep-factor-active .transport-factor { opacity: 0; }
+body.departure-travel .transport-factor { opacity: 1; }
+.transport-factor {
+    font-size: 2.7vw; /* Match the family factor. */
+    right: 2%;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+body.transport-out .transport-factor, body.transport-out .departure-travel-window { opacity: 0; }
+
+/* Scene 11: other factors and click-triggered conclusion. */
+.other-factor { position: absolute; left: 73.5%; right: 2%; top: 50%; transform: translateY(calc(-.35 * 2 * 1.3 * 2.7vw)); font-family: "Noto Sans", "Noto Sans KR", sans-serif; font-size: 2.7vw; font-weight: 700; line-height: 1.3; text-align: left; color: #000; word-break: keep-all; overflow-wrap: anywhere; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.other-factor p { margin: 0; }
+.other-factor .factor-conclusion { margin-top: 2.7vw; opacity: 0; }
+body.other-factor-active .other-factor { opacity: 1; }
+body.other-factor-ready .bedroom-scene { pointer-events: auto; cursor: pointer; }
+body.other-conclusion-visible .factor-conclusion { opacity: 1; }
+body.other-conclusion-visible .bedroom-scene { cursor: default; }
+
+/* Scene 12: conclusion and rushing through the door. */
+.other-factor .factor-conclusion { transition: opacity .3s ease; }
+body.other-factor-out .other-factor { opacity: 0; }
+.door-rush { position: fixed; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; visibility: hidden; background: white; }
+.door-rush img { position: absolute; inset: -4px 0; width: 100%; height: calc(100% + 8px); object-fit: cover; opacity: 0; transform-origin: center; }
+body.door-rush-active .door-rush { visibility: visible; }
+body.door-rush-active .door-rush img { animation: doorRushZoom 2s linear forwards, doorRushOpacity 2s linear forwards; }
+@keyframes doorRushOpacity { 0% { opacity: 0; } 15%, 50% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes doorRushZoom {
+    0% { transform: translateY(0.00px) scale(1.000); }
+    2.5% { transform: translateY(-2.40px) scale(1.025); }
+    5% { transform: translateY(0.00px) scale(1.050); }
+    7.5% { transform: translateY(3.20px) scale(1.075); }
+    10% { transform: translateY(0.00px) scale(1.100); }
+    12.5% { transform: translateY(-4.00px) scale(1.125); }
+    15% { transform: translateY(0.00px) scale(1.150); }
+    17.5% { transform: translateY(4.80px) scale(1.175); }
+    20% { transform: translateY(0.00px) scale(1.200); }
+    22.5% { transform: translateY(-5.60px) scale(1.225); }
+    25% { transform: translateY(0.00px) scale(1.250); }
+    27.5% { transform: translateY(6.40px) scale(1.275); }
+    30% { transform: translateY(0.00px) scale(1.300); }
+    32.5% { transform: translateY(-7.20px) scale(1.325); }
+    35% { transform: translateY(0.00px) scale(1.350); }
+    37.5% { transform: translateY(8.00px) scale(1.375); }
+    40% { transform: translateY(0.00px) scale(1.400); }
+    42.5% { transform: translateY(-8.80px) scale(1.425); }
+    45% { transform: translateY(0.00px) scale(1.450); }
+    47.5% { transform: translateY(9.60px) scale(1.475); }
+    50% { transform: translateY(0.00px) scale(1.500); }
+    52.5% { transform: translateY(-10.40px) scale(1.525); }
+    55% { transform: translateY(0.00px) scale(1.550); }
+    57.5% { transform: translateY(11.20px) scale(1.575); }
+    60% { transform: translateY(0.00px) scale(1.600); }
+    62.5% { transform: translateY(-12.00px) scale(1.625); }
+    65% { transform: translateY(0.00px) scale(1.650); }
+    67.5% { transform: translateY(12.80px) scale(1.675); }
+    70% { transform: translateY(0.00px) scale(1.700); }
+    72.5% { transform: translateY(-13.60px) scale(1.725); }
+    75% { transform: translateY(0.00px) scale(1.750); }
+    77.5% { transform: translateY(14.40px) scale(1.775); }
+    80% { transform: translateY(0.00px) scale(1.800); }
+    82.5% { transform: translateY(-15.20px) scale(1.825); }
+    85% { transform: translateY(0.00px) scale(1.850); }
+    87.5% { transform: translateY(16.00px) scale(1.875); }
+    90% { transform: translateY(0.00px) scale(1.900); }
+    92.5% { transform: translateY(-16.80px) scale(1.925); }
+    95% { transform: translateY(0.00px) scale(1.950); }
+    97.5% { transform: translateY(17.60px) scale(1.975); }
+    100% { transform: translateY(0.00px) scale(2.000); }
+}
+
+/* Scene 13: empty classroom arrival. */
+.empty-classroom { position: fixed; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; visibility: hidden; background: white; }
+.empty-classroom img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: center; transform: scale(.95); opacity: 0; }
+body.empty-classroom-active .empty-classroom { visibility: visible; }
+body.empty-classroom-active .empty-classroom img { animation: emptyClassroomArrival .3s linear forwards; }
+@keyframes emptyClassroomArrival { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+/* Scene 14: late arrival and negative classroom. */
+body.empty-classroom-active.classroom-late .empty-classroom img {
+    animation: none; transform: scale(1); opacity: .27;
+    transition: opacity .3s ease, filter .3s linear;
+}
+body.classroom-late .empty-classroom .classroom-late-text { opacity: 1; }
+body.empty-classroom-active.classroom-late.classroom-negative .empty-classroom img {
+    opacity: 1; filter: invert(1);
+}
+body.classroom-late.classroom-negative .empty-classroom .classroom-late-text {
+    opacity: 0; transition: opacity .3s ease;
+}
+
+/* Scene 15: impact title over the inverted classroom. */
+.classroom-impact-title { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; font-family: "Noto Sans", "Noto Sans KR", sans-serif; font-size: 80px; font-weight: 700; color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-align: center; white-space: nowrap; opacity: 0; pointer-events: none; }
+body.classroom-negative .classroom-impact-title { animation: classroomImpactTitle 2.6s linear 1.1s forwards; }
+@keyframes classroomImpactTitle { 0% { opacity: 0; } 11.5384615385%, 88.4615384615% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Scene 16: sequential impact statistics and final message. */
+.impact-statistics {
+    position: absolute; left: 30%; top: 50%; width: 30vw;
+    transform: translateY(-50%); text-align: left;
+    font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+    font-size: 2.7vw; font-weight: 700; line-height: 1.3;
+    color: #fff; -webkit-text-stroke: .6px #000;
+    paint-order: stroke fill;
+    overflow-wrap: anywhere; word-break: keep-all;
+    opacity: 1; transition: opacity .3s linear;
+}
+.impact-statistics p { margin: 0; opacity: 0; }
+.impact-statistics p:first-child { margin-bottom: 1em; }
+.impact-statistics p.impact-line-visible { opacity: 1; }
+body.impact-finale .impact-statistics { opacity: 0; }
+body.impact-finale .empty-classroom { background: #000; }
+body.empty-classroom-active.classroom-late.classroom-negative.impact-finale .empty-classroom img { opacity: 0; }
+.empty-classroom .final-message { bottom: 20%; right: 9%; color: #fff; -webkit-text-stroke: 0; transition: opacity .3s linear; }
+body.impact-finale .empty-classroom .final-message { opacity: 1; }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Full-screen opening image">
+    <title>Project</title>
+
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 첫 화면: start1 이미지를 전체 화면으로 표시 -->
+    <main class="start-screen">
+
+        <img
+            class="start-image"
+            src="images/start1.png"
+            alt="프로젝트 시작 이미지"
+        >
+
+        <!-- 화면을 클릭하면 나타나는 안내 문구 -->
+        <p class="click-message" aria-live="polite">
+            여러분, 출석은 중요합니다.
+        </p>
+
+        <!-- 3초 뒤 같은 자리에 나타나는 두 번째 문구 -->
+        <p class="click-message click-message--second" aria-live="polite">
+            그러니까 빠지지 마세요!
+        </p>
+
+        <!-- 배경이 흐려진 뒤 화면 중앙에 나타나는 세 번째 문구 -->
+        <p class="click-message click-message--center" aria-live="polite">
+            귀찮은데... 성적 관리할 정도면 되겠지?
+        </p>
+
+        <p class="click-message click-message--center click-message--fourth" aria-live="polite">
+            애초에 거리가 멀지만 않으면 지각하지 않을텐데...
+        </p>
+
+    </main>
+
+    <section class="road-screen" aria-label="Satellite view">
+        <img class="road-image" src="images/roadview.png" alt="Satellite illustration of the road">
+        <div class="road-intro-overlay">
+            <p class="click-message click-message--center road-title">거리와 지각과의 상관관계</p>
+            <p class="click-message click-message--center road-school"><span>홍익대학교</span></p>
+        </div>
+        <div class="road-statistics" aria-label="Distance statistics">
+            <p class="road-stat">2km (16.1%)</p>
+            <p class="road-stat">6km (19.4%)</p>
+            <p class="road-stat">10km (29.0%)</p>
+            <p class="road-stat">14km (19.4%)</p>
+            <p class="road-stat">18km+ (16.1%)</p>
+        </div>
+        <div class="road-summary" aria-live="polite">
+            <p>2km (16.1%)</p>
+            <p>6km (19.4%)</p>
+            <p>10km (29.0%)</p>
+            <p>14km (19.4%)</p>
+            <p>18km+ (16.1%)</p>
+        </div>
+    </section>
+
+    <div class="scene-five-questions" aria-live="polite">
+        <p class="scene-five-question question-one">음... 거리하고는 상관이 없네</p>
+        <p class="scene-five-question question-two">그럼 뭐가 문제지?</p>
+    </div>
+    <div class="bedroom-scene" aria-label="집에서의 모습">
+        <img class="bedroom-image" src="images/%23Uc9d1%23Uc5d0%23Uc11c%23Uc758-%23Ubaa8%23Uc2b5.png" alt="집에서의 모습">
+        <div class="sleep-marker-layer" aria-hidden="true"><span class="sleep-marker"></span></div>
+        <div class="family-bedroom-markers" aria-hidden="true"><span class="family-circle"></span><span class="family-square"></span></div>
+        <div class="family-boxes" aria-hidden="true"><img src="images/boxes.png" alt=""><div class="boxes-marker-layer"><span class="boxes-circle"></span></div></div>
+        <div class="departure-panel" aria-hidden="true">
+            <img class="departure-leaving" src="images/leaving.png" alt="">
+            <div class="departure-travel-window">
+                <div class="departure-travel-strip">
+                    <img class="departure-running" src="images/%23Ub6f0%23Ub294-%23Ubaa8%23Uc2b5.png" alt="">
+                    <img class="departure-bus" src="images/bus-goes.png" alt="">
+                    <img class="departure-waiting" src="images/%23Ud0d1%23Uc2b9-%23Ub300%23Uae30.png" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="other-factor" aria-live="polite"><p>기타<br>(26%)</p><p class="factor-conclusion">복합적인 요인들의 영향이 지각의 가장 큰 원인으로 뽑힌다.</p></div>
+        <p class="sleep-factor transport-factor" aria-live="polite">대중교통의 체증 및 접근성<br>(26%)</p>
+        <p class="sleep-factor family-factor" aria-live="polite">가족 내의 책임<br>(16%)</p>
+        <p class="sleep-factor" aria-live="polite">수면, 시간 관리 문제<br>(32%)</p>
+        <p class="click-message click-message--center bedroom-title" aria-live="polite">지각의 외부적, 복합적 요인들</p>
+    </div>
+
+    <div class="door-rush" aria-hidden="true"><img src="images/Door.png" alt=""></div>
+
+    <div class="empty-classroom"><img src="images/%23Uc544%23Ubb34%23Ub3c4-%23Uc5c6%23Uc74c.png" alt=""><p class="scene-five-question question-one classroom-late-text" aria-live="polite">아, 또 늦었네...</p><p class="classroom-impact-title" aria-live="polite">지각의 영향</p>
+        <div class="impact-statistics" aria-live="polite">
+            <p>상습 지각생은:</p>
+            <p>자퇴할 가능성이 6-8배</p>
+            <p>외부적인 수업 방해 요소의 38%</p>
+            <p>만성적인 지각으로 이어질 확률 50%</p>
+            <p>(당연하게도) 전체적인 성적 하락</p>
+            <p>정신 건강 문제 발생 확률이 2배</p>
+        </div>
+        <p class="scene-five-question final-message" aria-live="polite">지각하지 말자</p>
+    </div>
+
+    <!-- 화면 클릭 인터랙션 -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
