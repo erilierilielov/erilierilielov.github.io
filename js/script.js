@@ -214,6 +214,7 @@ impactTitle.addEventListener('animationend', event => {
             setTimeout(() => {
                 message.textContent = '지각하지 말자';
                 document.body.classList.add('final-message-visible');
+                setTimeout(() => document.body.classList.remove('final-message-visible'), 3000);
             }, 2600);
         }, 2300);
     }, 1000 + 2000 * (impactLines.length - 1) + 5000);
