@@ -199,12 +199,16 @@ const impactLines = document.querySelectorAll('.impact-statistics p');
 impactTitle.addEventListener('animationend', event => {
     if (event.animationName !== 'classroomImpactTitle') return;
     impactLines.forEach((line, index) => {
-        setTimeout(() => line.classList.add('impact-line-visible'), 1000 + 2000 * index);
+        setTimeout(() => {
+            document.body.classList.add('impact-darkening');
+            emptyClassroomImage.style.setProperty('--impact-opacity', String(1 - (index + 1) / impactLines.length));
+            line.classList.add('impact-line-visible');
+        }, 1000 + 2000 * index);
     });
     setTimeout(() => {
         document.body.classList.add('impact-finale');
         const message = document.querySelector('.final-message > span');
-        // Wait for the classroom fade to finish, then hold black for 2s.
+        // Wait for the statistics fade to finish, then hold black for 2s.
         setTimeout(() => {
             message.textContent = '.';
             document.body.classList.add('final-dots-visible');

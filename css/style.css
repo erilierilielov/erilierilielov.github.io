@@ -664,3 +664,10 @@ body.impact-finale.final-message-visible .empty-classroom .final-message { opaci
 .empty-classroom .final-message { display: grid; text-align: left; }
 .empty-classroom .final-message::before { content: "지각하지 말자"; visibility: hidden; grid-area: 1 / 1; white-space: nowrap; }
 .empty-classroom .final-message > span { grid-area: 1 / 1; }
+
+/* Darken the inverted classroom as each impact statistic appears. */
+body.impact-darkening .empty-classroom { background: #000; }
+body.empty-classroom-active.classroom-late.classroom-negative.impact-darkening .empty-classroom img {
+    opacity: var(--impact-opacity, 1);
+    transition: opacity .3s linear, filter .3s linear;
+}
