@@ -273,7 +273,7 @@ body.road-intro .road-screen { display: block; }
     /* Centre of the reference building: x=458, y=306.5 on 886x2048 map. */
     left: 51.69%;
     top: 34.59vw;
-    font-size: 64px;
+    font-size: 51.2px;
     white-space: nowrap;
 }
 body.road-intro .road-image {
@@ -607,7 +607,7 @@ body.empty-classroom-active.classroom-late .empty-classroom img {
     animation: none; transform: scale(1); opacity: .27;
     transition: opacity .3s ease, filter .3s linear;
 }
-body.classroom-late .empty-classroom .classroom-late-text { opacity: 1; }
+body.classroom-dialogue-visible .empty-classroom .classroom-late-text { opacity: 1; }
 body.empty-classroom-active.classroom-late.classroom-negative .empty-classroom img {
     opacity: 1; filter: invert(1);
 }
@@ -632,10 +632,20 @@ body.classroom-negative .classroom-impact-title { animation: classroomImpactTitl
     opacity: 1; transition: opacity .3s linear;
 }
 .impact-statistics p { margin: 0; opacity: 0; }
-.impact-statistics p:first-child { margin-bottom: 1em; }
+.impact-statistics p:first-child { margin-bottom: 1em; font-size: 3.24vw; }
 .impact-statistics p.impact-line-visible { opacity: 1; }
 body.impact-finale .impact-statistics { opacity: 0; }
 body.impact-finale .empty-classroom { background: #000; }
 body.empty-classroom-active.classroom-late.classroom-negative.impact-finale .empty-classroom img { opacity: 0; }
 .empty-classroom .final-message { bottom: 20%; right: 9%; color: #fff; -webkit-text-stroke: 0; transition: opacity .3s linear; }
-body.impact-finale .empty-classroom .final-message { opacity: 1; }
+body.impact-finale .empty-classroom .final-message { opacity: 0; transition: none; }
+body.impact-finale.final-dots-visible .empty-classroom .final-message { opacity: 1; }
+body.impact-finale.final-message-visible .empty-classroom .final-message { opacity: 1; transition: opacity .3s linear; }
+
+/* Global word wrapping for Korean text. */
+*, *::before, *::after { word-break: keep-all; }
+
+/* Keep the finale anchored to the full message width, even during the dots. */
+.empty-classroom .final-message { display: grid; text-align: left; }
+.empty-classroom .final-message::before { content: "지각하지 말자"; visibility: hidden; grid-area: 1 / 1; white-space: nowrap; }
+.empty-classroom .final-message > span { grid-area: 1 / 1; }

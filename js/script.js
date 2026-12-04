@@ -186,7 +186,10 @@ emptyClassroomImage.addEventListener('animationend', event => {
     if (event.animationName !== 'emptyClassroomArrival') return;
     setTimeout(() => {
         document.body.classList.add('classroom-late');
-        setTimeout(() => document.body.classList.add('classroom-negative'), 2000);
+        setTimeout(() => {
+            document.body.classList.add('classroom-dialogue-visible');
+            setTimeout(() => document.body.classList.add('classroom-negative'), 2000);
+        }, 1300);
     }, 2000);
 });
 
@@ -198,5 +201,20 @@ impactTitle.addEventListener('animationend', event => {
     impactLines.forEach((line, index) => {
         setTimeout(() => line.classList.add('impact-line-visible'), 1000 + 2000 * index);
     });
-    setTimeout(() => document.body.classList.add('impact-finale'), 1000 + 2000 * (impactLines.length - 1) + 8000);
+    setTimeout(() => {
+        document.body.classList.add('impact-finale');
+        const message = document.querySelector('.final-message > span');
+        // Wait for the classroom fade to finish, then hold black for 2s.
+        setTimeout(() => {
+            message.textContent = '.';
+            document.body.classList.add('final-dots-visible');
+            setTimeout(() => message.textContent = '..', 600);
+            setTimeout(() => message.textContent = '...', 1200);
+            setTimeout(() => document.body.classList.remove('final-dots-visible'), 1600);
+            setTimeout(() => {
+                message.textContent = '지각하지 말자';
+                document.body.classList.add('final-message-visible');
+            }, 2600);
+        }, 2300);
+    }, 1000 + 2000 * (impactLines.length - 1) + 5000);
 });
